@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', async () => {
+    inicializarAvatarUsuario();
+
     // MOSTRAR EL NOMBRE DE LA CUENTA ACTIVA EN EL ENCABEZADO
     const usuarioActivo = obtenerSesion();
     const spanUsuario = document.getElementById('texto-usuario');

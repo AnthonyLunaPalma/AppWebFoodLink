@@ -1,15 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const usuarioActivo = obtenerSesion();
-    const spanUsuario = document.getElementById('texto-usuario');
-
-    if (usuarioActivo && spanUsuario) {
-        spanUsuario.textContent = `👤 ${usuarioActivo.nombre} (${usuarioActivo.cuenta})`;
-        spanUsuario.style.fontWeight = 'bold';
-        spanUsuario.style.color = '#5c3a40';
-        spanUsuario.style.marginRight = '1rem';
-        spanUsuario.style.display = 'flex';
-        spanUsuario.style.alignItems = 'center';
-    }
+    inicializarAvatarUsuario(); // <--- Colócalo aquí para que active el avatar en cuanto cargue la página
 });
 
 document.addEventListener('DOMContentLoaded', async () => {

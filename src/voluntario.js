@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', async () => {
+    inicializarAvatarUsuario();
     // --- GESTIÓN DE SESIÓN ---
     const usuarioActivo = obtenerSesion();
     const spanUsuario = document.getElementById('texto-usuario');

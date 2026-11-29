@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', async () => {
+    inicializarAvatarUsuario();
+    
     const API_URL = window.location.hostname === 'localhost' 
         ? 'http://localhost:3000' 
         : 'https://appwebfoodlink.onrender.com';
