@@ -434,6 +434,7 @@ app.post('/api/login', async (req, res) => {
                 idusuarios: usuario.idusuarios,
                 nombre: usuario.nombre,
                 cuenta: usuario.cuenta,
+                correo: usuario.correo,
                 rol_idrol: usuario.rol_idrol,
                 estado_idestado: usuario.estado_idestado
             }
