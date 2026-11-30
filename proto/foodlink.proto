@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package foodlink;
+
+// Definición del servicio gRPC
+service FoodLinkService {
+  rpc ObtenerEstadisticasDashboard (VacioRequest) returns (EstadisticasResponse);
+  rpc ConsultarLotesDisponibles (VacioRequest) returns (LotesResponse);
+}
+
+message VacioRequest {}
+
+message EstadisticasResponse {
+  float kg_rescatados = 1;
+  int32 raciones = 2;
+  int32 alimentos_vencidos_evitados = 3;
+}
+
+message Lote {
+  int32 idpedidos = 1;
+  string descripcion = 2;
+  float peso = 3;
+  string evaluador = 4;
+}
+
+message LotesResponse {
+  repeated Lote lotes = 1;
+}

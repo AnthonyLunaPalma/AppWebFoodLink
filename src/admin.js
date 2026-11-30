@@ -82,6 +82,27 @@ document.addEventListener('DOMContentLoaded', async () => {
         await cargarUsuariosActivos();
         await cargarLotesAdmin();
         await cargarLotesReportados();
+        await cargarDashboardGrpc(); // <-- Carga el dashboard mediante gRPC
+    }
+
+    // Carga de estadísticas del Dashboard a través del puente gRPC de Express
+    async function cargarDashboardGrpc() {
+        const spanKg = document.getElementById('valor-kg');
+        const spanRaciones = document.getElementById('valor-raciones');
+        const spanEvitados = document.getElementById('valor-evitados');
+        try {
+            const respuesta = await fetch('/api/grpc/dashboard');
+            const data = await respuesta.json();
+            
+            if (data && data.estadisticas) {
+                const est = data.estadisticas;
+                if (spanKg) spanKg.innerHTML = `<b>${est.kg_rescatados}</b>`;
+                if (spanRaciones) spanRaciones.innerHTML = `<b>${est.raciones}</b>`;
+                if (spanEvitados) spanEvitados.innerHTML = `<b>${est.alimentos_vencidos_evitados}</b>`;
+            }
+        } catch (error) {
+            console.error('Error al cargar dashboard por gRPC:', error);
+        }
     }
 
     const inputBuscarFecha = document.getElementById('input-buscar-fecha');
@@ -99,8 +120,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             const respuesta = await fetch(url);
             const lotes = await respuesta.json();
-
-            actualizarDashboard(lotes);
 
             const lotesMostrados = fechaSeleccionada 
                 ? lotes 
@@ -196,6 +215,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 mostrarModalAlerta("Éxito", "¡Lote eliminado con éxito!");
                 await cargarLotesAdmin();
                 await cargarLotesReportados();
+                await cargarDashboardGrpc();
             } catch (err) {
                 mostrarModalAlerta("Error", err.message);
             }
@@ -210,6 +230,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 mostrarModalAlerta("Éxito", "Lote eliminado y reporte cerrado.");
                 await cargarLotesAdmin();
                 await cargarLotesReportados();
+                await cargarDashboardGrpc();
             } catch (err) {
                 mostrarModalAlerta("Error", err.message);
             }
@@ -437,31 +458,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (filtroRol) {
         filtroRol.addEventListener('change', cargarUsuariosActivos);
-    }
-
-    function actualizarDashboard(lotes) {
-        const spanKg = document.getElementById('valor-kg');
-        const spanRaciones = document.getElementById('valor-raciones');
-        const spanEvitados = document.getElementById('valor-evitados');
-
-        if (!lotes || lotes.length === 0) {
-            if (spanKg) spanKg.innerHTML = '<b>0</b>';
-            if (spanRaciones) spanRaciones.innerHTML = '<b>0</b>';
-            if (spanEvitados) spanEvitados.innerHTML = '<b>0</b>';
-            return;
-        }
-
-        let totalKilos = lotes.reduce((acumulado, lote) => {
-            const pesoNumerico = parseFloat(lote.peso) || 0;
-            return acumulado + pesoNumerico;
-        }, 0);
-
-        let totalRaciones = totalKilos * 5;
-        let totalLotes = lotes.length;
-
-        if (spanKg) spanKg.innerHTML = `<b>${totalKilos}</b>`;
-        if (spanRaciones) spanRaciones.innerHTML = `<b>${totalRaciones}</b>`;
-        if (spanEvitados) spanEvitados.innerHTML = `<b>${totalLotes}</b>`;
     }
 
     const btnGenerarReporte = document.getElementById('btn-generar-reporte');
