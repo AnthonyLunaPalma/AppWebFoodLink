@@ -391,6 +391,20 @@ app.post('/api/registro', upload.single('documentos'), async (req, res) => {
             return res.status(400).json({ error: 'El formato del correo electrónico no es válido.' });
         }
 
+        // ==========================================
+        //Verificar si el nombre de cuenta ya existe
+        // ==========================================
+        const { data: cuentaExistente, error: errVerificacion } = await supabase
+            .from('usuarios')
+            .select('idusuarios')
+            .eq('cuenta', cuenta)
+            .maybeSingle(); // Usa maybeSingle para que no arroje error si no encuentra nada
+
+        if (cuentaExistente) {
+            return res.status(400).json({ error: 'El nombre de cuenta ya está en uso. Por favor, elige otro.' });
+        }
+        // ==========================================
+
         let documentoUrl = null;
 
         if (archivo) {
