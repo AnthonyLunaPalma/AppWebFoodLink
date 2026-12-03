@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    inicializarAvatarUsuario(); // <--- Colócalo aquí para que active el avatar en cuanto cargue la página
+    inicializarAvatarUsuario(); 
 });
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -82,26 +82,25 @@ document.addEventListener('DOMContentLoaded', async () => {
         await cargarUsuariosActivos();
         await cargarLotesAdmin();
         await cargarLotesReportados();
-        await cargarDashboardGrpc(); // <-- Carga el dashboard mediante gRPC
+        await cargarDashboard(); // <--- Actualizado sin gRPC[cite: 8]
     }
 
-    // Carga de estadísticas del Dashboard a través del puente gRPC de Express
-    async function cargarDashboardGrpc() {
+    // Carga de estadísticas del Dashboard (REST limpio)
+    async function cargarDashboard() {
         const spanKg = document.getElementById('valor-kg');
         const spanRaciones = document.getElementById('valor-raciones');
         const spanEvitados = document.getElementById('valor-evitados');
         try {
-            const respuesta = await fetch('/api/grpc/dashboard');
+            const respuesta = await fetch('https://appwebfoodlink.onrender.com/api/dashboard');
             const data = await respuesta.json();
             
-            if (data && data.estadisticas) {
-                const est = data.estadisticas;
-                if (spanKg) spanKg.innerHTML = `<b>${est.kg_rescatados}</b>`;
-                if (spanRaciones) spanRaciones.innerHTML = `<b>${est.raciones}</b>`;
-                if (spanEvitados) spanEvitados.innerHTML = `<b>${est.alimentos_vencidos_evitados}</b>`;
+            if (data) {
+                if (spanKg) spanKg.innerHTML = `<b>${data.kgRescatados}</b>`;
+                if (spanRaciones) spanRaciones.innerHTML = `<b>${data.racionesEquivalentes}</b>`;
+                if (spanEvitados) spanEvitados.innerHTML = `<b>${data.alimentosEvitados}</b>`;
             }
         } catch (error) {
-            console.error('Error al cargar dashboard por gRPC:', error);
+            console.error('Error al cargar el dashboard:', error);
         }
     }
 
@@ -215,7 +214,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 mostrarModalAlerta("Éxito", "¡Lote eliminado con éxito!");
                 await cargarLotesAdmin();
                 await cargarLotesReportados();
-                await cargarDashboardGrpc();
+                await cargarDashboard(); // <--- Actualizado sin gRPC
             } catch (err) {
                 mostrarModalAlerta("Error", err.message);
             }
@@ -230,7 +229,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 mostrarModalAlerta("Éxito", "Lote eliminado y reporte cerrado.");
                 await cargarLotesAdmin();
                 await cargarLotesReportados();
-                await cargarDashboardGrpc();
+                await cargarDashboard(); // <--- Actualizado sin gRPC
             } catch (err) {
                 mostrarModalAlerta("Error", err.message);
             }
