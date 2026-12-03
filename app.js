@@ -167,6 +167,38 @@ app.delete('/api/reportes-lotes/:id', async (req, res) => {
 });
 
 // ==========================================
+// RUTA DE ESTADÍSTICAS DEL DASHBOARD
+// ==========================================
+app.get('/api/dashboard/stats', async (req, res) => {
+    try {
+        const { data: pedidos, error } = await supabase
+            .from('pedidos')
+            .select('peso, status_idstatus');
+
+        if (error) throw new Error(error.message);
+
+        let kgRescatados = 0;
+        if (pedidos && pedidos.length > 0) {
+            // Sumamos el peso de todos los lotes registrados
+            kgRescatados = pedidos.reduce((total, p) => total + (Number(p.peso) || 0), 0);
+        }
+
+        // Cálculo estimado (puedes ajustarlo según la lógica de tu negocio)
+        const racionesEquivalentes = Math.round(kgRescatados * 2); // Ejemplo: 1 kg = 2 raciones
+        const alimentosEvitados = pedidos ? pedidos.length : 0;
+
+        res.json({
+            kgRescatados: Number(kgRescatados.toFixed(2)),
+            racionesEquivalentes,
+            alimentosEvitados
+        });
+    } catch (error) {
+        console.error('Error al obtener estadísticas del dashboard:', error);
+        res.status(500).json({ error: 'Error al calcular las estadísticas del dashboard.' });
+    }
+});
+
+// ==========================================
 // RUTAS DE PEDIDOS / LOTES
 // ==========================================
 
