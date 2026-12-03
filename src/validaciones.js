@@ -15,4 +15,4 @@ function validarContrasena(contrasena){
     return regex.test(contrasena);
 }
 
-module.exports = {validarCorreo, validarBoleta, validarContrasena};
+module.exports = {validarCorreo, validarContrasena};

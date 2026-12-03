@@ -30,7 +30,7 @@ async function obtenerPorFecha(fecha) {
 // Crear un envío
 async function crear({ usuarios_idusuarios, pedidos_idpedidos, direcciondestino, direccionsalida, fecha }) {
     const { data, error } = await supabase
-        .from('envio') // <--- Cambiado aquí
+        .from('envio')
         .insert([{
             usuarios_idusuarios,
             pedidos_idpedidos,

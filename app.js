@@ -8,6 +8,7 @@ const { crear, buscarPorCuentaConHash, listar, listarPendientes, aprobar, rechaz
 const { crearLote, eliminarLote } = require('./Modelo/pedidos');
 const { crearReporte, listarReportes, eliminarReporte } = require('./Modelo/reportes_lotes');
 const { validarCorreo } = require('./src/validaciones');
+const { validarContrasena } = require('./src/validaciones');
 
 const app = express();
 app.use(express.json());
