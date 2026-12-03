@@ -1,4 +1,4 @@
-//Aqui va la funcion de validar correo
+// Aqui va la funcion de validar correo
 function validarCorreo(correo) {
     // Esta expresión regular valida la estructura antes del '@' 
     // y restringe estrictamente los dominios permitidos después del '@'
@@ -7,16 +7,12 @@ function validarCorreo(correo) {
     return regex.test(correo);
 }
 
-//Aqui va la funcion de validar boleta
-function validarBoleta(boleta){
-    if (typeof boleta !== 'string') return false;
-    return /^\d{10}$/.test(boleta.trim());
-}
 
-//Aqui va la funcion de validar contraseña
+// Aqui va la funcion de validar contraseña (12-45 caracteres, mayúscula, minúscula, número y carácter especial)
 function validarContrasena(contrasena){
     if (typeof contrasena !== 'string') return false;
-    return contrasena.length >= 8;
+    const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{12,45}$/;
+    return regex.test(contrasena);
 }
 
 module.exports = {validarCorreo, validarBoleta, validarContrasena};
