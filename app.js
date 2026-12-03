@@ -398,15 +398,11 @@ app.post('/api/registro', upload.single('documentos'), async (req, res) => {
             .from('usuarios')
             .select('idusuarios')
             .eq('cuenta', cuenta)
-            .maybeSingle(); // Usa maybeSingle para que no arroje error si no encuentra nada
+            .maybeSingle();
 
         if (errVerificacion) {
             console.error('Error al verificar la cuenta:', errVerificacion.message);
             return res.status(500).json({ error: 'Error en el servidor al verificar el usuario.' });
-        }
-
-        if (cuentaExistente) {
-            return res.status(400).json({ error: 'El nombre de cuenta ya está en uso. Por favor, elige otro.' });
         }
 
         if (cuentaExistente) {
