@@ -1,7 +1,10 @@
 //Aqui va la funcion de validar correo
-function validarCorreo(correo){
-    if (typeof correo !== 'string') return false;
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.trim());
+function validarCorreo(correo) {
+    // Esta expresión regular valida la estructura antes del '@' 
+    // y restringe estrictamente los dominios permitidos después del '@'
+    const regex = /^[a-zA-Z0-9._%+-]+@(gmail\.com|hotmail\.com|outlook\.com|yahoo\.com)$/i;
+    
+    return regex.test(correo);
 }
 
 //Aqui va la funcion de validar boleta
