@@ -351,6 +351,13 @@ app.post('/api/registro', upload.single('documentos'), async (req, res) => {
             return res.status(400).json({ error: 'El formato del correo electrónico no es válido.' });
         }
 
+        // Validación de la contraseña (12-45 caracteres, mayúscula, minúscula, número y carácter especial)
+        if (!validarContrasena(contrasena)) {
+            return res.status(400).json({ 
+                error: 'La contraseña debe tener entre 12 y 45 caracteres, e incluir al menos una mayúscula, una minúscula, un número y un carácter especial.' 
+            });
+        }
+
         // ==========================================
         // Verificar si el nombre de cuenta ya existe
         // ==========================================
