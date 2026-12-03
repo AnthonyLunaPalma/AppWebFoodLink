@@ -392,7 +392,7 @@ app.post('/api/registro', upload.single('documentos'), async (req, res) => {
         }
 
         // ==========================================
-        //Verificar si el nombre de cuenta ya existe
+        // Verificar si el nombre de cuenta ya existe
         // ==========================================
         const { data: cuentaExistente, error: errVerificacion } = await supabase
             .from('usuarios')
@@ -455,6 +455,12 @@ app.post('/api/registro', upload.single('documentos'), async (req, res) => {
 
     } catch (error) {
         console.error('Error al registrar usuario:', error);
+
+        // Interceptar la restricción de llave única de la base de datos
+        if (error.code === '23505' || (error.message && error.message.includes('usuarios_cuenta_key'))) {
+            return res.status(400).json({ error: 'El nombre de cuenta ya está en uso. Por favor, elige otro.' });
+        }
+
         res.status(500).json({ error: 'Hubo un error en el servidor al registrar el usuario.' });
     }
 });
