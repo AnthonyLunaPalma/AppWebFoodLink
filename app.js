@@ -16,44 +16,6 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
-// ==========================================
-// CONFIGURACIÓN CLIENTE gRPC
-// ==========================================
-const grpc = require('@grpc/grpc-js');
-const protoLoader = require('@grpc/proto-loader');
-
-const PROTO_PATH = path.join(__dirname, 'proto', 'foodlink.proto');
-const packageDefinition = protoLoader.loadSync(PROTO_PATH, {
-    keepCase: true,
-    longs: String,
-    enums: String,
-    defaults: true,
-    oneofs: true
-});
-const foodlinkProto = grpc.loadPackageDefinition(packageDefinition).foodlink;
-
-// Conectar el cliente al servidor gRPC interno en el puerto 8080
-const client = new foodlinkProto.FoodLinkService(
-    'localhost:8080',
-    grpc.credentials.createInsecure()
-);
-
-// ==========================================
-// RUTA gRPC PARA EL DASHBOARD
-// ==========================================
-app.get('/api/grpc/dashboard', (req, res) => {
-    client.ObtenerEstadisticasDashboard({}, (err, response) => {
-        if (err) {
-            console.error('Error en llamada gRPC:', err);
-            return res.status(500).json({ error: err.details || 'Error al obtener estadísticas por gRPC' });
-        }
-        res.json({
-            origen: "Procesado via gRPC",
-            estadisticas: response
-        });
-    });
-});
-
 // Obtener lotes aceptados para evaluar (sin alterar la estructura de la BD)
 app.get('/api/receptor/evaluaciones', async (req, res) => {
     try {
