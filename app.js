@@ -1,6 +1,3 @@
-const { iniciarServidorGrpc } = require('./src/grpc_server'); // (o './grpc-server' según tu nombre de archivo)
-iniciarServidorGrpc();
-
 const express = require('express');
 const cors = require('cors');
 const multer = require('multer');
