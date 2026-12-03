@@ -169,7 +169,7 @@ app.delete('/api/reportes-lotes/:id', async (req, res) => {
 // ==========================================
 // RUTA DE ESTADÍSTICAS DEL DASHBOARD
 // ==========================================
-app.get('/api/dashboard/stats', async (req, res) => {
+app.get('/api/dashboard', async (req, res) => {
     try {
         const { data: pedidos, error } = await supabase
             .from('pedidos')
